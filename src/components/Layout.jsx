@@ -6,6 +6,7 @@ import {
 import { api, API_URL } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { cn } from './ui';
+import ThemeToggle from './ThemeToggle';
 
 export const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -17,7 +18,7 @@ export const NAV = [
   { to: '/integration', label: 'API & Integration', icon: Plug },
 ];
 
-const PORTFOLIO_URL = 'https://hariharank.online';
+const PORTFOLIO_URL = 'https://www.hariharank.online';
 
 function ApiStatus() {
   const [status, setStatus] = useState('checking');
@@ -30,16 +31,16 @@ function ApiStatus() {
     const t = setInterval(check, 60_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
-  const color = { online: 'bg-emerald-400', degraded: 'bg-amber-400', offline: 'bg-rose-400', checking: 'bg-zinc-500' }[status];
+  const color = { online: 'bg-emerald-400', degraded: 'bg-amber-400', offline: 'bg-rose-400', checking: 'bg-white/40' }[status];
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-white/[0.06] bg-ink-950/50 px-3 py-2.5">
+    <div className="glass-tint flex items-center gap-2.5 rounded-[18px] px-3.5 py-2.5">
       <span className="relative flex size-2">
-        {status === 'online' && <span className={cn('absolute inline-flex size-full animate-ping rounded-full opacity-60', color)} />}
+        {status === 'online' && <span className={cn('absolute inline-flex size-full animate-ping rounded-full opacity-70', color)} />}
         <span className={cn('relative inline-flex size-2 rounded-full', color)} />
       </span>
       <div className="min-w-0 leading-tight">
-        <p className="text-xs font-medium capitalize text-zinc-300">API {status}</p>
-        <p className="truncate font-mono text-[10px] text-zinc-500">{API_URL.replace(/^https?:\/\//, '')}</p>
+        <p className="text-xs font-semibold capitalize text-white">API {status}</p>
+        <p className="truncate font-mono text-[10px] text-brand-200/70">{API_URL.replace(/^https?:\/\//, '')}</p>
       </div>
     </div>
   );
@@ -48,16 +49,19 @@ function ApiStatus() {
 function Sidebar({ onNavigate }) {
   const { logout } = useAuth();
   return (
-    <div className="flex h-full flex-col gap-6 p-5">
-      <div className="flex items-center gap-3 px-1">
-        <img src="/favicon.svg" alt="" className="size-9" />
+    <div className="flex h-full flex-col gap-7 p-5">
+      <div className="flex items-center gap-3 px-1 pt-1">
+        <div className="glass-strong grid size-10 place-items-center rounded-[13px]">
+          <img src="/favicon.svg" alt="" className="size-7" />
+        </div>
         <div className="leading-tight">
-          <p className="text-sm font-bold text-white">Portfolio Studio</p>
-          <p className="text-[11px] text-zinc-500">Admin console</p>
+          <p className="text-[15px] font-extrabold tracking-tight text-white">Portfolio Studio</p>
+          <p className="text-[11px] font-medium text-brand-200/80">Admin console</p>
         </div>
       </div>
 
       <nav className="flex flex-1 flex-col gap-1">
+        <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-200/50">Manage</p>
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
@@ -65,17 +69,20 @@ function Sidebar({ onNavigate }) {
             end={end}
             onClick={onNavigate}
             className={({ isActive }) => cn(
-              'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all',
+              'lg-press group flex items-center gap-3 rounded-full px-2 py-1.5 text-sm font-semibold transition-all duration-300',
               isActive
-                ? 'bg-gradient-to-r from-brand-500/20 to-transparent text-white'
-                : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100',
+                ? 'lg-rim bg-white/85 text-[#4b27af] shadow-[inset_0_1px_1px_rgb(255_255_255),0_8px_20px_-10px_rgb(0_0_0/0.5)] backdrop-blur-xl dark:bg-white/15 dark:text-white dark:shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_8px_20px_-10px_rgb(0_0_0/0.7)]'
+                : 'text-brand-50/80 hover:bg-white/10 hover:text-white',
             )}
           >
             {({ isActive }) => (
               <>
-                {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-gradient-to-b from-brand-400 to-aqua-400" />}
-                <Icon className={cn('size-[18px] transition', isActive ? 'text-brand-400' : 'text-zinc-500 group-hover:text-zinc-300')} />
+                <span className={cn('grid size-8 place-items-center rounded-full transition',
+                  isActive ? 'bg-gradient-to-b from-[#a48bff] to-brand-600 text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.6),0_4px_10px_-3px_rgb(124_92_255/0.7)]' : 'bg-white/[0.08] text-brand-100/90 group-hover:bg-white/15')}>
+                  <Icon className="size-4" />
+                </span>
                 {label}
+                {isActive && <span className="ml-auto mr-2 size-1.5 rounded-full bg-brand-500" />}
               </>
             )}
           </NavLink>
@@ -87,16 +94,19 @@ function Sidebar({ onNavigate }) {
           href={PORTFOLIO_URL}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between rounded-xl bg-gradient-to-r from-brand-600/20 to-aqua-400/10 px-3 py-2.5 text-xs font-medium text-zinc-200 ring-1 ring-white/10 transition hover:ring-brand-500/40"
+          className="lg-rim lg-press group relative overflow-hidden rounded-[20px] bg-gradient-to-br from-accent-400/90 to-brand-400/90 px-4 py-3 text-brand-950 shadow-[inset_0_1px_1px_rgb(255_255_255/0.7),0_10px_24px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl"
         >
-          View live portfolio <ExternalLink className="size-3.5" />
+          <p className="text-xs font-extrabold">View live portfolio</p>
+          <p className="text-[10px] font-medium opacity-75">See your changes in action</p>
+          <ExternalLink className="absolute right-3 top-1/2 size-4 -translate-y-1/2 transition group-hover:translate-x-0.5" />
         </a>
+        <ThemeToggle onGreen />
         <ApiStatus />
         <button
           onClick={logout}
-          className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-500 transition hover:bg-rose-500/10 hover:text-rose-300"
+          className="lg-press flex cursor-pointer items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold text-brand-100/70 transition hover:bg-rose-500/15 hover:text-rose-200"
         >
-          <LogOut className="size-[18px]" /> Sign out
+          <LogOut className="size-4" /> Sign out
         </button>
       </div>
     </div>
@@ -110,37 +120,59 @@ export default function Layout() {
 
   return (
     <div className="min-h-full">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-white/[0.06] bg-ink-900/60 backdrop-blur-xl lg:block">
+      {/* floating glass sidebar (desktop) */}
+      <aside className="glass-brand on-brand fixed bottom-3 left-3 top-3 z-30 hidden w-64 overflow-y-auto rounded-[30px] lg:block">
         <Sidebar />
       </aside>
 
-      {/* mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.06] bg-ink-950/80 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <div className="flex items-center gap-2">
-          <img src="/favicon.svg" alt="" className="size-7" />
-          <span className="text-sm font-bold text-white">Portfolio Studio</span>
+      {/* mobile: floating glass top bar */}
+      <header className="sticky top-0 z-30 px-3 pt-3 lg:hidden">
+        <div className="glass-strong flex items-center justify-between rounded-full py-2 pl-3 pr-2">
+          <div className="flex items-center gap-2">
+            <img src="/favicon.svg" alt="" className="size-8" />
+            <span className="text-sm font-extrabold text-zinc-900">Portfolio Studio</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <ThemeToggle compact />
+            <button onClick={() => setOpen(true)} className="glass-clear lg-press grid size-9 cursor-pointer place-items-center rounded-full text-zinc-700" aria-label="Open menu">
+              <Menu className="size-[18px]" />
+            </button>
+          </div>
         </div>
-        <button onClick={() => setOpen(true)} className="cursor-pointer rounded-lg p-2 text-zinc-300 hover:bg-white/10" aria-label="Open menu">
-          <Menu className="size-5" />
-        </button>
       </header>
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 border-r border-white/10 bg-ink-900 animate-fade-up">
-            <button onClick={() => setOpen(false)} className="absolute right-3 top-4 cursor-pointer rounded-lg p-2 text-zinc-400 hover:bg-white/10" aria-label="Close menu">
-              <X className="size-5" />
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-black/20 backdrop-blur-[6px]" onClick={() => setOpen(false)} />
+          <aside className="glass-brand on-brand absolute bottom-3 left-3 top-3 w-72 overflow-y-auto rounded-[30px] animate-pop">
+            <button onClick={() => setOpen(false)} className="glass-tint lg-press absolute right-4 top-5 grid size-9 cursor-pointer place-items-center rounded-full text-white" aria-label="Close menu">
+              <X className="size-4" />
             </button>
             <Sidebar onNavigate={() => setOpen(false)} />
           </aside>
         </div>
       )}
 
-      <main className="lg:pl-64">
-        <div key={pathname} className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
+      <main className="pb-28 lg:pb-0 lg:pl-[17.5rem]">
+        <div key={pathname} className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
           <Outlet />
         </div>
       </main>
+
+      {/* mobile: iOS-style floating tab bar */}
+      <nav className="fixed inset-x-3 bottom-3 z-30 lg:hidden">
+        <div className="glass-strong mx-auto flex max-w-md items-center justify-between rounded-full p-1.5">
+          {NAV.slice(0, 5).map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end}
+              className={({ isActive }) => cn(
+                'lg-press flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-all duration-300',
+                isActive ? 'bg-brand-500/15 text-brand-700 shadow-[inset_0_1px_1px_rgb(255_255_255/0.8)]' : 'text-zinc-500',
+              )}>
+              <Icon className="size-[22px]" strokeWidth={2.1} />
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

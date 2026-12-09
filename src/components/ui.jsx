@@ -8,20 +8,24 @@ export const cn = (...c) => c.filter(Boolean).join(' ');
 
 /* ---------------- Buttons ---------------- */
 const variants = {
+  // tinted liquid-glass button (iOS "prominent" style)
   primary:
-    'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-lg shadow-brand-600/25 hover:shadow-brand-500/40 hover:brightness-110',
-  secondary: 'bg-white/[0.06] text-zinc-200 border border-white/[0.08] hover:bg-white/[0.1]',
-  ghost: 'text-zinc-400 hover:text-white hover:bg-white/[0.06]',
-  danger: 'bg-rose-500/10 text-rose-300 border border-rose-500/20 hover:bg-rose-500/20',
+    'lg-rim bg-gradient-to-b from-[#a48bff]/95 via-brand-500/95 to-brand-600/95 text-white backdrop-blur-xl shadow-[inset_0_1px_1px_rgb(255_255_255/0.75),inset_0_-2px_6px_rgb(26_16_51/0.25),0_10px_24px_-10px_rgb(124_92_255/0.85)] hover:brightness-110',
+  // clear liquid-glass button
+  secondary: 'glass-clear text-zinc-800 hover:text-brand-700 hover:brightness-105',
+  ghost: 'text-zinc-500 hover:text-brand-700 hover:bg-pane/55 hover:backdrop-blur-md',
+  danger: 'glass-clear !text-rose-600 hover:!bg-rose-50/70',
+  light: 'glass-tint text-white hover:bg-white/20',
+  white: 'lg-rim bg-white/85 backdrop-blur-xl text-[#4b27af] shadow-[inset_0_1px_1px_rgb(255_255_255),0_10px_24px_-12px_rgb(0_0_0/0.45)] hover:bg-white dark:bg-white/90',
 };
-const sizes = { sm: 'h-8 px-3 text-xs gap-1.5', md: 'h-10 px-4 text-sm gap-2', icon: 'h-9 w-9 justify-center' };
+const sizes = { sm: 'h-8 px-3.5 text-xs gap-1.5', md: 'h-10 px-5 text-sm gap-2', icon: 'size-9 justify-center' };
 
 export function Button({ variant = 'primary', size = 'md', loading, className, children, disabled, ...props }) {
   return (
     <button
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center rounded-xl font-medium transition-all duration-200 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap',
+        'lg-press inline-flex items-center rounded-full font-semibold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap',
         variants[variant], sizes[size], className,
       )}
       {...props}
@@ -35,7 +39,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className, c
 /* ---------------- Layout bits ---------------- */
 export function Card({ className, children, ...props }) {
   return (
-    <div className={cn('glass rounded-2xl', className)} {...props}>
+    <div className={cn('glass rounded-[26px]', className)} {...props}>
       {children}
     </div>
   );
@@ -46,13 +50,13 @@ export function PageHeader({ title, subtitle, icon: Icon, actions }) {
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between animate-fade-up">
       <div className="flex items-center gap-4">
         {Icon && (
-          <div className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/20 to-aqua-400/10 ring-1 ring-white/10">
-            <Icon className="size-6 text-brand-400" />
+          <div className="lg-rim grid size-12 place-items-center rounded-[16px] bg-gradient-to-b from-[#a48bff] to-brand-600 shadow-[inset_0_1px_1px_rgb(255_255_255/0.7),0_10px_24px_-10px_rgb(124_92_255/0.85)]">
+            <Icon className="size-6 text-white" />
           </div>
         )}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-zinc-400">{subtitle}</p>}
+          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">{title}</h1>
+          {subtitle && <p className="mt-1 text-sm text-zinc-500">{subtitle}</p>}
         </div>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -63,11 +67,11 @@ export function PageHeader({ title, subtitle, icon: Icon, actions }) {
 export function EmptyState({ icon: Icon, title, text, action }) {
   return (
     <Card className="grid-bg flex flex-col items-center justify-center px-6 py-16 text-center animate-fade-up">
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-brand-500/10 ring-1 ring-brand-500/20">
-        <Icon className="size-7 text-brand-400" />
+      <div className="mb-4 grid size-16 place-items-center rounded-2xl bg-pane/70 ring-8 ring-pane/40 backdrop-blur">
+        <Icon className="size-7 text-brand-600" />
       </div>
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-zinc-400">{text}</p>
+      <h3 className="text-lg font-bold text-zinc-900">{title}</h3>
+      <p className="mt-1 max-w-sm text-sm text-zinc-500">{text}</p>
       {action && <div className="mt-6">{action}</div>}
     </Card>
   );
@@ -75,9 +79,9 @@ export function EmptyState({ icon: Icon, title, text, action }) {
 
 export function ErrorState({ message, onRetry }) {
   return (
-    <Card className="flex flex-col items-center gap-3 border-rose-500/20 px-6 py-12 text-center">
-      <AlertTriangle className="size-8 text-rose-400" />
-      <p className="max-w-md text-sm text-zinc-300">{message}</p>
+    <Card className="flex flex-col items-center gap-3 border-rose-200 px-6 py-12 text-center">
+      <div className="grid size-12 place-items-center rounded-2xl bg-rose-50"><AlertTriangle className="size-6 text-rose-500" /></div>
+      <p className="max-w-md text-sm text-zinc-600">{message}</p>
       {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>Try again</Button>}
     </Card>
   );
@@ -85,14 +89,14 @@ export function ErrorState({ message, onRetry }) {
 
 export function Badge({ color = 'zinc', children, className }) {
   const colors = {
-    zinc: 'bg-white/[0.06] text-zinc-300 ring-white/10',
-    brand: 'bg-brand-500/15 text-brand-300 ring-brand-500/25',
-    green: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/25',
-    amber: 'bg-amber-500/15 text-amber-300 ring-amber-500/25',
-    aqua: 'bg-cyan-500/15 text-cyan-300 ring-cyan-500/25',
+    zinc: 'bg-zinc-100 text-zinc-600 ring-zinc-200',
+    brand: 'bg-brand-50 text-brand-700 ring-brand-200',
+    green: 'bg-brand-50 text-brand-700 ring-brand-200',
+    amber: 'bg-amber-50 text-amber-700 ring-amber-200',
+    aqua: 'bg-accent-50 text-accent-700 ring-accent-200',
   };
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1', colors[color], className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1', colors[color], className)}>
       {children}
     </span>
   );
@@ -100,13 +104,13 @@ export function Badge({ color = 'zinc', children, className }) {
 
 /* ---------------- Form controls ---------------- */
 const inputCls =
-  'w-full rounded-xl bg-ink-950/60 border border-white/[0.08] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-brand-500/60 focus:ring-4 focus:ring-brand-500/10';
+  'w-full rounded-[14px] bg-white/90 dark:bg-pane/50 backdrop-blur-xl border border-zinc-300/80 dark:border-white/10 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition shadow-[inset_0_1px_3px_rgb(36_19_79/0.08),0_1px_0_rgb(255_255_255/0.8)] dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.4),0_1px_0_rgb(255_255_255/0.05)] hover:border-brand-300 dark:hover:bg-pane/80 focus:bg-white dark:focus:bg-pane/90 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/15 disabled:bg-pane/40 disabled:text-zinc-400';
 
 export function Field({ label, hint, children, className, counter }) {
   return (
     <label className={cn('block', className)}>
       {label && (
-        <span className="mb-1.5 flex items-center justify-between text-xs font-medium text-zinc-400">
+        <span className="mb-1.5 flex items-center justify-between text-xs font-semibold text-zinc-600">
           {label}
           {counter}
         </span>
@@ -121,7 +125,7 @@ export function Input({ className, icon: Icon, ...props }) {
   if (!Icon) return <input className={cn(inputCls, className)} {...props} />;
   return (
     <div className="relative">
-      <Icon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
+      <Icon className="pointer-events-none absolute left-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-zinc-400" />
       <input className={cn(inputCls, 'pl-10', className)} {...props} />
     </div>
   );
@@ -142,11 +146,12 @@ export function Select({ className, children, ...props }) {
 export function Toggle({ checked, onChange, label, description }) {
   const id = useId();
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.06] bg-ink-950/40 px-4 py-3">
+    <div className="glass-clear flex items-center justify-between gap-4 rounded-[20px] px-4 py-3">
       <label htmlFor={id} className="cursor-pointer">
-        <span className="block text-sm font-medium text-zinc-200">{label}</span>
+        <span className="block text-sm font-semibold text-zinc-800">{label}</span>
         {description && <span className="block text-xs text-zinc-500">{description}</span>}
       </label>
+      {/* iOS switch: 51×31 track, 27px knob, iOS green */}
       <button
         id={id}
         type="button"
@@ -154,11 +159,16 @@ export function Toggle({ checked, onChange, label, description }) {
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors',
-          checked ? 'bg-gradient-to-r from-brand-600 to-aqua-400' : 'bg-white/10',
+          'group relative h-[31px] w-[51px] shrink-0 cursor-pointer rounded-full transition-colors duration-300',
+          checked ? 'bg-gradient-to-r from-brand-500 to-accent-500' : 'bg-zinc-400/35 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.04)]',
         )}
       >
-        <span className={cn('absolute top-0.5 size-5 rounded-full bg-white shadow transition-all', checked ? 'left-[22px]' : 'left-0.5')} />
+        <span
+          className={cn(
+            'absolute left-[2px] top-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-[0_3px_8px_rgb(0_0_0/0.15),0_3px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.3,1.4,.5,1)] group-active:w-[33px]',
+            checked && 'translate-x-[20px] group-active:translate-x-[14px]',
+          )}
+        />
       </button>
     </div>
   );
@@ -176,11 +186,11 @@ export function TagInput({ value = [], onChange, placeholder = 'Type and press E
   };
   const listId = useId();
   return (
-    <div className={cn(inputCls, 'flex min-h-11 flex-wrap items-center gap-1.5 px-2 py-1.5')}>
+    <div className={cn(inputCls, 'flex min-h-11 flex-wrap items-center gap-1.5 px-2 py-1.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15')}>
       {value.map((tag) => (
-        <span key={tag} className="inline-flex items-center gap-1 rounded-lg bg-brand-500/15 px-2 py-1 text-xs text-brand-200 ring-1 ring-brand-500/20">
+        <span key={tag} className="inline-flex items-center gap-1 rounded-lg bg-brand-100/70 px-2 py-1 text-xs font-medium text-brand-800 ring-1 ring-brand-200/80 backdrop-blur">
           {tag}
-          <button type="button" className="cursor-pointer text-brand-300 hover:text-white" onClick={() => onChange(value.filter((v) => v !== tag))}>
+          <button type="button" className="cursor-pointer text-brand-500 hover:text-rose-500" onClick={() => onChange(value.filter((v) => v !== tag))}>
             <X className="size-3" />
           </button>
         </span>
@@ -195,7 +205,7 @@ export function TagInput({ value = [], onChange, placeholder = 'Type and press E
         }}
         onBlur={() => text.trim() && add(text)}
         placeholder={value.length ? '' : placeholder}
-        className="min-w-28 flex-1 bg-transparent px-1.5 py-1 text-sm outline-none placeholder:text-zinc-600"
+        className="min-w-28 flex-1 bg-transparent px-1.5 py-1 text-sm text-zinc-900 outline-none placeholder:text-zinc-400"
       />
       {suggestions.length > 0 && (
         <datalist id={listId}>{suggestions.map((s) => <option key={s} value={s} />)}</datalist>
@@ -235,21 +245,22 @@ export function ImageUpload({ value, onChange, aspect = 'aspect-video', round = 
         'group relative cursor-pointer overflow-hidden border-2 border-dashed transition-all',
         round ? 'rounded-full' : 'rounded-2xl',
         aspect,
-        drag ? 'border-brand-400 bg-brand-500/10 scale-[1.01]' : 'border-white/10 bg-ink-950/50 hover:border-brand-500/50',
+        value ? 'border-transparent' : '',
+        drag ? 'border-brand-500 bg-brand-50 scale-[1.01]' : !value && 'border-brand-300 bg-pane/60 backdrop-blur-md hover:border-brand-400 hover:bg-pane/60',
       )}
     >
       <input ref={inputRef} type="file" accept={accept} hidden onChange={(e) => { handle(e.target.files?.[0]); e.target.value = ''; }} />
       {value ? (
         <>
-          <img src={value} alt="" className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/60 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
-            <span className="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white">
+          <img src={value} alt="" className={cn("absolute inset-0 size-full object-cover", round && "object-top")} />
+          <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-2 bg-[#1a1033]/55 opacity-0 backdrop-blur-[2px] transition group-hover:opacity-100">
+            <span className="flex items-center gap-1.5 rounded-lg bg-pane px-3 py-1.5 text-xs font-semibold text-brand-800 shadow">
               <ImagePlus className="size-3.5" /> Replace
             </span>
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); onChange(''); }}
-              className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-rose-500/80 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+              className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white shadow hover:bg-rose-600"
             >
               <Trash2 className="size-3.5" /> Remove
             </button>
@@ -257,14 +268,16 @@ export function ImageUpload({ value, onChange, aspect = 'aspect-video', round = 
         </>
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
-          <UploadCloud className="size-7 text-zinc-500 transition group-hover:-translate-y-0.5 group-hover:text-brand-400" />
-          <span className="text-xs font-medium text-zinc-400">{label}</span>
-          {!round && <span className="text-[11px] text-zinc-600">Drag & drop or click · PNG, JPG, WEBP, SVG</span>}
+          <div className="grid size-11 place-items-center rounded-xl bg-pane shadow-sm ring-1 ring-brand-100 transition group-hover:-translate-y-0.5">
+            <UploadCloud className="size-5 text-brand-600" />
+          </div>
+          <span className="text-xs font-semibold text-brand-800">{label}</span>
+          {!round && <span className="text-[11px] text-zinc-500">Drag & drop or click · PNG, JPG, WEBP, SVG</span>}
         </div>
       )}
       {busy && (
-        <div className="absolute inset-0 grid place-items-center bg-black/70 backdrop-blur-sm">
-          <Loader2 className="size-6 animate-spin text-brand-400" />
+        <div className="absolute inset-0 grid place-items-center bg-pane/60 backdrop-blur-md">
+          <Loader2 className="size-6 animate-spin text-brand-600" />
         </div>
       )}
     </div>
@@ -287,17 +300,21 @@ export function Modal({ open, onClose, title, subtitle, children, footer, wide }
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-up" onClick={onClose} />
-      <div className={cn('relative flex max-h-[92vh] w-full flex-col rounded-t-3xl border border-white/10 bg-ink-900 shadow-2xl shadow-black/60 animate-pop sm:rounded-3xl', wide ? 'max-w-3xl' : 'max-w-lg')}>
-        <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] px-6 py-5">
+      <div className="absolute inset-0 bg-[#1a1033]/15 backdrop-blur-[6px] animate-fade-up dark:bg-black/45" onClick={onClose} />
+      {/* iOS-style sheet: bottom sheet on phones, floating card on desktop */}
+      <div className={cn('glass-strong flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[34px] animate-pop sm:rounded-[34px]', wide ? 'max-w-3xl' : 'max-w-lg')}>
+        <div className="mx-auto mt-2.5 h-[5px] w-10 shrink-0 rounded-full bg-zinc-500/30 sm:hidden" />
+        <div className="relative flex items-center justify-between gap-4 px-6 pb-3 pt-4 sm:pt-5">
           <div>
-            <h2 className="text-lg font-semibold text-white">{title}</h2>
+            <h2 className="text-[19px] font-bold tracking-tight text-zinc-900">{title}</h2>
             {subtitle && <p className="mt-0.5 text-xs text-zinc-500">{subtitle}</p>}
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close"><X className="size-4" /></Button>
+          <button onClick={onClose} aria-label="Close" className="glass-clear lg-press grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-600 hover:text-zinc-900">
+            <X className="size-4" />
+          </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-white/[0.06] px-6 py-4">{footer}</div>}
+        <div className="relative flex-1 overflow-y-auto px-6 py-4">{children}</div>
+        {footer && <div className="relative flex justify-end gap-2 px-6 pb-5 pt-3">{footer}</div>}
       </div>
     </div>,
     document.body,
@@ -325,8 +342,8 @@ export function ConfirmDialog({ open, title = 'Are you sure?', text, confirmLabe
       }
     >
       <div className="flex gap-3">
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose-500/10"><AlertTriangle className="size-5 text-rose-400" /></div>
-        <p className="text-sm leading-relaxed text-zinc-400">{text}</p>
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose-50"><AlertTriangle className="size-5 text-rose-500" /></div>
+        <p className="text-sm leading-relaxed text-zinc-600">{text}</p>
       </div>
     </Modal>
   );

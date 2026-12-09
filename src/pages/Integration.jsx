@@ -59,19 +59,19 @@ export default function Integration() {
 
       <div className="space-y-6">
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
+          <div className="flex items-center justify-between border-b border-white/70 px-5 py-4">
             <div>
-              <h3 className="font-semibold text-white">Endpoints</h3>
+              <h3 className="font-semibold text-zinc-900">Endpoints</h3>
               <p className="font-mono text-xs text-zinc-500">{API_URL}</p>
             </div>
           </div>
-          <div className="divide-y divide-white/[0.04]">
+          <div className="divide-y divide-zinc-100">
             {ENDPOINTS.map(([m, path, desc, auth]) => (
               <div key={m + path} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center">
                 <Badge color={m === 'GET' ? 'green' : 'brand'} className="w-fit font-mono">{m}</Badge>
-                <code className="flex-1 font-mono text-xs text-zinc-200">{path}</code>
+                <code className="flex-1 font-mono text-xs text-zinc-800">{path}</code>
                 <span className="text-xs text-zinc-500 sm:w-80">{desc}</span>
-                <span title={auth ? 'Requires admin token' : 'Public'}>{auth ? <Lock className="size-3.5 text-amber-400" /> : <Unlock className="size-3.5 text-zinc-600" />}</span>
+                <span title={auth ? 'Requires admin token' : 'Public'}>{auth ? <Lock className="size-3.5 text-amber-400" /> : <Unlock className="size-3.5 text-zinc-400" />}</span>
               </div>
             ))}
           </div>
@@ -80,17 +80,17 @@ export default function Integration() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card className="p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-semibold text-white">Use it in your portfolio</h3>
+              <h3 className="font-semibold text-zinc-900">Use it in your portfolio</h3>
               <CopyBtn text={SNIPPET} />
             </div>
-            <pre className="overflow-x-auto rounded-xl bg-ink-950 p-4 font-mono text-[12px] leading-relaxed text-zinc-300 ring-1 ring-white/[0.06]">{SNIPPET}</pre>
+            <pre className="overflow-x-auto rounded-xl bg-[#1a1033] p-4 font-mono text-[12px] leading-relaxed text-[#e9e5ff] shadow-inner ring-1 ring-white/5">{SNIPPET}</pre>
           </Card>
           <Card className="flex flex-col p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-semibold text-white">Live response preview</h3>
+              <h3 className="font-semibold text-zinc-900">Live response preview</h3>
               <Button size="sm" onClick={run} loading={busy}><Play className="size-3.5" />Run GET /api/portfolio</Button>
             </div>
-            <pre className="max-h-[420px] flex-1 overflow-auto rounded-xl bg-ink-950 p-4 font-mono text-[11px] leading-relaxed text-emerald-200/80 ring-1 ring-white/[0.06]">
+            <pre className="max-h-[420px] flex-1 overflow-auto rounded-xl bg-[#1a1033] p-4 font-mono text-[11px] leading-relaxed text-accent-300 shadow-inner ring-1 ring-white/5">
               {preview || '// Click “Run” to see exactly what your portfolio receives'}
             </pre>
           </Card>

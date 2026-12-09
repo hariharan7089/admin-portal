@@ -13,7 +13,7 @@ const levelLabel = (n) => (n >= 90 ? 'Expert' : n >= 75 ? 'Advanced' : n >= 50 ?
 export function SkillIcon({ icon, name, className = 'size-5' }) {
   const [broken, setBroken] = useState(false);
   if (!icon || broken) {
-    return <span className="text-[11px] font-bold text-brand-300">{(name || '?').slice(0, 2).toUpperCase()}</span>;
+    return <span className="text-[11px] font-bold text-brand-700">{(name || '?').slice(0, 2).toUpperCase()}</span>;
   }
   const src = /^https?:\/\//.test(icon) ? icon : `https://cdn.simpleicons.org/${icon.toLowerCase()}`;
   return <img src={src} alt="" className={className} onError={() => setBroken(true)} />;
@@ -42,17 +42,17 @@ function SkillForm({ open, initial, defaultCategory, categories, onClose, onSave
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button loading={saving} onClick={submit} disabled={!form.name.trim()}>{initial ? 'Save' : 'Add skill'}</Button></>}>
       <form onSubmit={submit} className="space-y-4">
         <div className="flex items-end gap-3">
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.05] ring-1 ring-white/10"><SkillIcon icon={form.icon} name={form.name} className="size-6" /></div>
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 ring-1 ring-zinc-200"><SkillIcon icon={form.icon} name={form.name} className="size-6" /></div>
           <Field label="Skill name *" className="flex-1"><Input autoFocus value={form.name} onChange={set('name')} placeholder="React" /></Field>
         </div>
         <Field label="Category">
           <Input list="skill-cats" value={form.category} onChange={set('category')} />
           <datalist id="skill-cats">{categories.map((c) => <option key={c} value={c} />)}</datalist>
         </Field>
-        <Field label="Icon" hint={<>A <a className="text-brand-400 hover:underline" href="https://simpleicons.org" target="_blank" rel="noreferrer">simpleicons.org</a> slug (e.g. <code>react</code>, <code>nodedotjs</code>) or an image URL.</>}>
+        <Field label="Icon" hint={<>A <a className="text-brand-600 hover:underline" href="https://simpleicons.org" target="_blank" rel="noreferrer">simpleicons.org</a> slug (e.g. <code>react</code>, <code>nodedotjs</code>) or an image URL.</>}>
           <Input value={form.icon} onChange={set('icon')} placeholder="react" />
         </Field>
-        <Field label="Proficiency" counter={<span className="font-semibold text-brand-300">{form.level}% · {levelLabel(form.level)}</span>}>
+        <Field label="Proficiency" counter={<span className="font-semibold text-brand-700">{form.level}% · {levelLabel(form.level)}</span>}>
           <input type="range" min="0" max="100" step="5" value={form.level} onChange={set('level')} className="w-full cursor-pointer" />
         </Field>
       </form>
@@ -103,7 +103,7 @@ export default function Skills() {
           <div className="flex-1"><Input icon={Zap} value={quick} onChange={(e) => setQuick(e.target.value)} placeholder="Quick add: React, TypeScript, Tailwind CSS @Frontend" /></div>
           <Button type="submit" variant="secondary" disabled={!quick.trim()}>Add all</Button>
         </form>
-        <p className="mt-2 text-[11px] text-zinc-500">Comma-separate several skills; use <code className="text-zinc-400">@Category</code> to set the group.</p>
+        <p className="mt-2 text-[11px] text-zinc-500">Comma-separate several skills; use <code className="text-zinc-500">@Category</code> to set the group.</p>
       </Card>
 
       {error && <ErrorState message={error} onRetry={load} />}
@@ -116,25 +116,25 @@ export default function Skills() {
         {groups.map(([cat, skills], gi) => (
           <Card key={cat} className="p-5 animate-fade-up" style={{ animationDelay: `${gi * 60}ms` }}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="flex items-center gap-2 font-semibold text-white">
-                {cat}<span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-zinc-400">{skills.length}</span>
+              <h3 className="flex items-center gap-2 font-semibold text-zinc-900">
+                {cat}<span className="rounded-full bg-brand-100/70 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{skills.length}</span>
               </h3>
               <Button variant="ghost" size="sm" onClick={() => openAdd(cat)}><Plus className="size-3.5" />Add</Button>
             </div>
             <ul className="space-y-1">
               {skills.map((s) => (
                 <li key={s.id} {...bind(s.id)}
-                  className={cn('group flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/[0.03]',
+                  className={cn('group flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-brand-50/60',
                     dragId === s.id && 'opacity-40', overId === s.id && dragId !== s.id && 'ring-1 ring-brand-500')}>
-                  <GripVertical className="size-4 shrink-0 cursor-grab text-zinc-700 group-hover:text-zinc-500" />
-                  <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.04] ring-1 ring-white/[0.06]"><SkillIcon icon={s.icon} name={s.name} /></div>
+                  <GripVertical className="size-4 shrink-0 cursor-grab text-zinc-300 group-hover:text-zinc-400" />
+                  <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50/60 ring-1 ring-zinc-200"><SkillIcon icon={s.icon} name={s.name} /></div>
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex items-center justify-between text-sm">
-                      <span className="truncate font-medium text-zinc-200">{s.name}</span>
+                      <span className="truncate font-medium text-zinc-800">{s.name}</span>
                       <span className="text-[11px] text-zinc-500">{levelLabel(s.level)} · {s.level}%</span>
                     </div>
-                    <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-aqua-400 transition-all duration-500" style={{ width: `${s.level}%` }} />
+                    <div className="relative h-1.5 overflow-hidden rounded-full bg-pane/70 shadow-[inset_0_1px_2px_rgb(36_19_79/0.12)] dark:shadow-[inset_0_1px_2px_rgb(0_0_0/0.5)]">
+                      <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-400 transition-all duration-500" style={{ width: `${s.level}%` }} />
                       <input type="range" min="0" max="100" step="5" defaultValue={s.level} title="Drag to adjust"
                         onMouseUp={(e) => +e.target.value !== s.level && patch(s.id, { level: +e.target.value })}
                         onTouchEnd={(e) => +e.target.value !== s.level && patch(s.id, { level: +e.target.value })}
@@ -144,7 +144,7 @@ export default function Skills() {
                   </div>
                   <div className="flex opacity-0 transition group-hover:opacity-100">
                     <Button variant="ghost" size="icon" onClick={() => { setEditing(s); setFormOpen(true); }} aria-label="Edit"><Pencil className="size-3.5" /></Button>
-                    <Button variant="ghost" size="icon" onClick={() => setDeleting(s)} aria-label="Delete" className="hover:!text-rose-400"><Trash2 className="size-3.5" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => setDeleting(s)} aria-label="Delete" className="hover:!text-rose-500"><Trash2 className="size-3.5" /></Button>
                   </div>
                 </li>
               ))}
@@ -155,7 +155,7 @@ export default function Skills() {
 
       <SkillForm open={formOpen} initial={editing} defaultCategory={defaultCat} categories={categories} onClose={() => setFormOpen(false)} onSave={save} />
       <ConfirmDialog open={!!deleting} onClose={() => setDeleting(null)} title="Delete skill?"
-        text={<>Remove <b className="text-zinc-200">{deleting?.name}</b> from your skills?</>} onConfirm={() => remove(deleting.id)} />
+        text={<>Remove <b className="text-zinc-800">{deleting?.name}</b> from your skills?</>} onConfirm={() => remove(deleting.id)} />
     </>
   );
 }

@@ -31,11 +31,11 @@ function HighlightsEditor({ value, onChange }) {
   return (
     <div className="space-y-2">
       {value.map((h, i) => (
-        <div key={i} className="group flex items-start gap-2 rounded-xl border border-white/[0.06] bg-ink-950/40 px-3 py-2">
+        <div key={i} className="group flex items-start gap-2 rounded-xl border border-white/80 dark:border-white/10 bg-pane/55 px-3 py-2 backdrop-blur-md">
           <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
           <input value={h} onChange={(e) => onChange(value.map((x, j) => (j === i ? e.target.value : x)))}
-            className="flex-1 bg-transparent text-sm text-zinc-200 outline-none" />
-          <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="cursor-pointer text-zinc-600 hover:text-rose-400"><X className="size-4" /></button>
+            className="flex-1 bg-transparent text-sm text-zinc-800 outline-none" />
+          <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="cursor-pointer text-zinc-400 hover:text-rose-400"><X className="size-4" /></button>
         </div>
       ))}
       <div className="flex gap-2">
@@ -120,43 +120,43 @@ export default function Experience() {
 
       {sorted.length > 0 && (
         <div className="relative space-y-5 pl-8 sm:pl-10">
-          <div className="absolute bottom-4 left-3 top-4 w-px bg-gradient-to-b from-brand-500 via-white/10 to-transparent sm:left-4" />
+          <div className="absolute bottom-4 left-3 top-4 w-px bg-gradient-to-b from-brand-500 via-brand-200 to-transparent sm:left-4" />
           {sorted.map((x, i) => (
             <div key={x.id} className="relative animate-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
-              <span className={`absolute -left-[26px] top-7 size-3 rounded-full ring-4 ring-ink-950 sm:-left-[30px] ${x.is_current ? 'bg-emerald-400 shadow-[0_0_12px] shadow-emerald-400' : 'bg-brand-500'}`} />
-              <Card className="group p-5 transition hover:border-white/15 sm:p-6">
+              <span className={`absolute -left-[26px] top-7 size-3 rounded-full ring-4 ring-white sm:-left-[30px] ${x.is_current ? 'bg-accent-500 shadow-[0_0_0_6px] shadow-accent-300/60' : 'bg-brand-500'}`} />
+              <Card className="group p-5 transition hover:border-brand-200 sm:p-6">
                 <div className="flex gap-4">
-                  <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-white/[0.05] ring-1 ring-white/10">
+                  <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-50 ring-1 ring-zinc-200">
                     {x.logo_url ? <img src={x.logo_url} alt="" className="size-full object-cover" /> : <Building2 className="size-5 text-zinc-500" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-semibold text-white">{x.role || 'Untitled role'}</h3>
-                        <p className="flex items-center gap-1.5 text-sm text-zinc-300">
+                        <h3 className="font-semibold text-zinc-900">{x.role || 'Untitled role'}</h3>
+                        <p className="flex items-center gap-1.5 text-sm text-zinc-700">
                           {x.company}
-                          {x.company_url && <a href={x.company_url} target="_blank" rel="noreferrer" className="text-zinc-500 hover:text-white"><ExternalLink className="size-3.5" /></a>}
-                          <span className="text-zinc-600">·</span><span className="text-zinc-500">{x.employment_type}</span>
+                          {x.company_url && <a href={x.company_url} target="_blank" rel="noreferrer" className="text-zinc-500 hover:text-brand-700"><ExternalLink className="size-3.5" /></a>}
+                          <span className="text-zinc-500">·</span><span className="text-zinc-500">{x.employment_type}</span>
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
                         {x.is_current && <Badge color="green">Current</Badge>}
                         <Button variant="ghost" size="icon" onClick={() => { setEditing(x); setFormOpen(true); }} aria-label="Edit"><Pencil className="size-4" /></Button>
-                        <Button variant="ghost" size="icon" onClick={() => setDeleting(x)} aria-label="Delete" className="hover:!text-rose-400"><Trash2 className="size-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => setDeleting(x)} aria-label="Delete" className="hover:!text-rose-500"><Trash2 className="size-4" /></Button>
                       </div>
                     </div>
                     <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
                       {x.start_date && <span className="flex items-center gap-1"><Calendar className="size-3.5" />{formatMonth(x.start_date)} – {x.is_current ? 'Present' : formatMonth(x.end_date) || '—'} · {duration(x.start_date, x.end_date, x.is_current)}</span>}
                       {x.location && <span className="flex items-center gap-1"><MapPin className="size-3.5" />{x.location}</span>}
                     </p>
-                    {x.description && <p className="mt-3 text-sm leading-relaxed text-zinc-400">{x.description}</p>}
+                    {x.description && <p className="mt-3 text-sm leading-relaxed text-zinc-500">{x.description}</p>}
                     {x.highlights.length > 0 && (
                       <ul className="mt-3 space-y-1.5">
-                        {x.highlights.map((h, j) => <li key={j} className="flex gap-2 text-sm text-zinc-300"><span className="mt-2 size-1 shrink-0 rounded-full bg-brand-400" />{h}</li>)}
+                        {x.highlights.map((h, j) => <li key={j} className="flex gap-2 text-sm text-zinc-700"><span className="mt-2 size-1 shrink-0 rounded-full bg-brand-400" />{h}</li>)}
                       </ul>
                     )}
                     {x.tech_stack.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">{x.tech_stack.map((t) => <span key={t} className="rounded-md bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-zinc-400">{t}</span>)}</div>
+                      <div className="mt-4 flex flex-wrap gap-1.5">{x.tech_stack.map((t) => <span key={t} className="rounded-md bg-brand-50 px-2 py-0.5 font-mono text-[10px] text-zinc-500">{t}</span>)}</div>
                     )}
                   </div>
                 </div>
@@ -168,7 +168,7 @@ export default function Experience() {
 
       <ExperienceForm open={formOpen} initial={editing} onClose={() => setFormOpen(false)} onSave={save} />
       <ConfirmDialog open={!!deleting} onClose={() => setDeleting(null)} title="Delete experience?"
-        text={<>Remove <b className="text-zinc-200">{deleting?.role}</b> at <b className="text-zinc-200">{deleting?.company}</b>?</>} onConfirm={() => remove(deleting.id)} />
+        text={<>Remove <b className="text-zinc-800">{deleting?.role}</b> at <b className="text-zinc-800">{deleting?.company}</b>?</>} onConfirm={() => remove(deleting.id)} />
     </>
   );
 }

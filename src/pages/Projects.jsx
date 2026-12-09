@@ -84,7 +84,7 @@ function ProjectForm({ open, initial, onClose, onSave, categories, techs }) {
               <datalist id="project-cats">{categories.map((c) => <option key={c} value={c} />)}</datalist>
             </Field>
           </div>
-          <Field label="Short summary" counter={<span className={form.summary.length > 160 ? 'text-amber-400' : 'text-zinc-600'}>{form.summary.length}/160</span>}>
+          <Field label="Short summary" counter={<span className={form.summary.length > 160 ? 'text-amber-400' : 'text-zinc-500'}>{form.summary.length}/160</span>}>
             <Input value={form.summary} onChange={set('summary')} placeholder="One line that sells it" />
           </Field>
           <Field label="Description" hint="Problem, your approach, results. Markdown is fine.">
@@ -146,10 +146,10 @@ export default function Projects() {
 
       {items.length > 0 && (
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-1 rounded-xl border border-white/[0.06] bg-ink-900/60 p-1">
+          <div className="glass flex gap-1 rounded-xl p-1">
             {FILTERS.map(([k, label]) => (
               <button key={k} onClick={() => setFilter(k)}
-                className={cn('cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition', filter === k ? 'bg-white/10 text-white' : 'text-zinc-500 hover:text-zinc-300')}>
+                className={cn('cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition', filter === k ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30' : 'text-zinc-500 hover:text-brand-700')}>
                 {label}
               </button>
             ))}
@@ -176,48 +176,48 @@ export default function Projects() {
                 {...(canDrag ? bind(p.id) : {})}
                 style={{ animationDelay: `${i * 40}ms` }}
                 className={cn(
-                  'group flex flex-col overflow-hidden transition-all duration-300 animate-fade-up hover:-translate-y-1 hover:border-white/15 hover:shadow-xl hover:shadow-brand-900/20',
+                  'group flex flex-col overflow-hidden transition-all duration-300 animate-fade-up hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/20',
                   dragId === p.id && 'opacity-40', overId === p.id && dragId !== p.id && 'ring-2 ring-brand-500',
                   canDrag && 'cursor-grab active:cursor-grabbing',
                 )}
               >
-                <div className="relative aspect-video overflow-hidden bg-ink-950">
+                <div className="relative aspect-video overflow-hidden bg-zinc-50">
                   {p.image_url
                     ? <img src={p.image_url} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" draggable={false} />
-                    : <div className="grid-bg grid size-full place-items-center"><ImageOff className="size-8 text-zinc-700" /></div>}
+                    : <div className="grid-bg grid size-full place-items-center"><ImageOff className="size-8 text-zinc-300" /></div>}
                   <div className="absolute left-3 top-3 flex gap-1.5">
                     {!p.published && <Badge color="amber" className="backdrop-blur">Draft</Badge>}
-                    {p.category && <Badge className="bg-black/50 backdrop-blur">{p.category}</Badge>}
+                    {p.category && <Badge color="green" className="bg-pane/95 backdrop-blur">{p.category}</Badge>}
                   </div>
                   <div className="absolute right-3 top-3 flex gap-1.5">
                     <button title={p.featured ? 'Unfeature' : 'Feature'} onClick={() => patch(p.id, { featured: !p.featured })}
-                      className="grid size-8 cursor-pointer place-items-center rounded-lg bg-black/50 backdrop-blur transition hover:bg-black/70">
+                      className="grid size-8 cursor-pointer place-items-center rounded-lg bg-pane/90 backdrop-blur transition hover:bg-pane">
                       <Star className={cn('size-4', p.featured ? 'fill-amber-400 text-amber-400' : 'text-zinc-300')} />
                     </button>
                     <button title={p.published ? 'Unpublish' : 'Publish'} onClick={() => patch(p.id, { published: !p.published })}
-                      className="grid size-8 cursor-pointer place-items-center rounded-lg bg-black/50 backdrop-blur transition hover:bg-black/70">
-                      {p.published ? <Eye className="size-4 text-zinc-200" /> : <EyeOff className="size-4 text-amber-300" />}
+                      className="grid size-8 cursor-pointer place-items-center rounded-lg bg-pane/90 backdrop-blur transition hover:bg-pane">
+                      {p.published ? <Eye className="size-4 text-zinc-800" /> : <EyeOff className="size-4 text-amber-600" />}
                     </button>
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-semibold text-white">{p.title}</h3>
-                  {p.summary && <p className="mt-1 line-clamp-2 text-sm text-zinc-400">{p.summary}</p>}
+                  <h3 className="font-semibold text-zinc-900">{p.title}</h3>
+                  {p.summary && <p className="mt-1 line-clamp-2 text-sm text-zinc-500">{p.summary}</p>}
                   {p.tech_stack.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
-                      {p.tech_stack.slice(0, 5).map((t) => <span key={t} className="rounded-md bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-zinc-400">{t}</span>)}
+                      {p.tech_stack.slice(0, 5).map((t) => <span key={t} className="rounded-md bg-brand-50 px-2 py-0.5 font-mono text-[10px] text-zinc-500">{t}</span>)}
                       {p.tech_stack.length > 5 && <span className="px-1 text-[10px] text-zinc-500">+{p.tech_stack.length - 5}</span>}
                     </div>
                   )}
                   <div className="mt-auto flex items-center justify-between pt-5">
                     <div className="flex items-center gap-2 text-zinc-500">
-                      {p.live_url && <a href={p.live_url} target="_blank" rel="noreferrer" className="hover:text-white" title="Live"><Link2 className="size-4" /></a>}
-                      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noreferrer" className="hover:text-white" title="Repo"><Github className="size-4" /></a>}
+                      {p.live_url && <a href={p.live_url} target="_blank" rel="noreferrer" className="hover:text-brand-700" title="Live"><Link2 className="size-4" /></a>}
+                      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noreferrer" className="hover:text-brand-700" title="Repo"><Github className="size-4" /></a>}
                       {p.start_date && <span className="text-[11px]">{formatMonth(p.start_date)}</span>}
                     </div>
                     <div className="flex gap-1 opacity-70 transition group-hover:opacity-100">
                       <Button variant="ghost" size="icon" onClick={() => { setEditing(p); setFormOpen(true); }} aria-label="Edit"><Pencil className="size-4" /></Button>
-                      <Button variant="ghost" size="icon" onClick={() => setDeleting(p)} aria-label="Delete" className="hover:!text-rose-400"><Trash2 className="size-4" /></Button>
+                      <Button variant="ghost" size="icon" onClick={() => setDeleting(p)} aria-label="Delete" className="hover:!text-rose-500"><Trash2 className="size-4" /></Button>
                     </div>
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export default function Projects() {
 
       <ProjectForm open={formOpen} initial={editing} onClose={() => setFormOpen(false)} onSave={save} categories={categories} techs={techs} />
       <ConfirmDialog open={!!deleting} onClose={() => setDeleting(null)} title="Delete project?"
-        text={<>“<b className="text-zinc-200">{deleting?.title}</b>” will be permanently removed from your portfolio.</>}
+        text={<>“<b className="text-zinc-800">{deleting?.title}</b>” will be permanently removed from your portfolio.</>}
         onConfirm={() => remove(deleting.id)} />
     </>
   );
